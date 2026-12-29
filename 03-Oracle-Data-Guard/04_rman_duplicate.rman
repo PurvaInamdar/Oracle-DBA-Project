@@ -1,0 +1,80 @@
+
+-- ==================================================
+-- Project : Oracle Data Guard
+-- Author  : Purva Inamdar
+-- Version : Oracle Database 19c
+-- Purpose : Create Physical Standby Using RMAN
+-- Environment : Non-production lab
+-- ==================================================
+
+-- Prerequisites:
+-- Primary database: ORCL_PRIM
+-- Standby database: ORCL_STBY
+-- Standby instance started in NOMOUNT mode
+-- Matching password files
+-- Oracle Net connectivity verified
+-- Separate primary and standby storage
+
+RUN {
+
+    -- Allocate primary database channels
+
+    ALLOCATE CHANNEL ch1 DEVICE TYPE DISK;
+    ALLOCATE CHANNEL ch2 DEVICE TYPE DISK;
+
+    -- Allocate auxiliary database channels
+
+    ALLOCATE AUXILIARY CHANNEL aux1 DEVICE TYPE DISK;
+    ALLOCATE AUXILIARY CHANNEL aux2 DEVICE TYPE DISK;
+
+    -- Create physical standby database
+
+    DUPLICATE TARGET DATABASE
+        FOR STANDBY
+        FROM ACTIVE DATABASE
+        DORECOVER
+        SPFILE
+
+        SET db_unique_name='ORCL_STBY'
+
+        SET db_create_file_dest='/u02/oradata'
+
+        SET db_recovery_file_dest='/u03/fra'
+
+        SET db_recovery_file_dest_size='50G'
+
+        SET control_files=
+            '/u02/oradata/control01.ctl',
+            '/u03/fra/control02.ctl'
+
+        SET audit_file_dest=
+            '/u01/app/oracle/admin/ORCL/adump'
+
+        SET log_archive_config=
+            'DG_CONFIG=(ORCL_PRIM,ORCL_STBY)'
+
+        SET log_archive_dest_1=
+            'LOCATION=USE_DB_RECOVERY_FILE_DEST
+             VALID_FOR=(ALL_LOGFILES,ALL_ROLES)
+             DB_UNIQUE_NAME=ORCL_STBY'
+
+        SET log_archive_dest_2=
+            'SERVICE=ORCL_PRIM ASYNC
+             VALID_FOR=(ONLINE_LOGFILES,PRIMARY_ROLE)
+             DB_UNIQUE_NAME=ORCL_PRIM'
+
+        SET log_archive_dest_state_2='ENABLE'
+
+        SET fal_server='ORCL_PRIM'
+
+        SET standby_file_management='AUTO'
+
+        SET dg_broker_start='FALSE';
+
+    -- Release channels
+
+    RELEASE CHANNEL ch1;
+    RELEASE CHANNEL ch2;
+    RELEASE CHANNEL aux1;
+    RELEASE CHANNEL aux2;
+}
