@@ -1,0 +1,45 @@
+-- ==================================================
+-- Project : Oracle RMAN Backup and Recovery
+-- Author  : Purva Inamdar
+-- Version : Oracle Database 19c
+-- Purpose : Archive Log Backup
+-- Environment : Non-production lab
+-- ==================================================
+
+RUN {
+
+    -- Allocate disk backup channels
+
+    ALLOCATE CHANNEL ch1 DEVICE TYPE DISK;
+    ALLOCATE CHANNEL ch2 DEVICE TYPE DISK;
+
+    -- Force current redo log archival
+
+    SQL 'ALTER SYSTEM ARCHIVE LOG CURRENT';
+
+    -- Back up archived redo logs
+    -- Skip logs already backed up once to disk
+
+    BACKUP AS COMPRESSED BACKUPSET
+        ARCHIVELOG ALL
+        NOT BACKED UP 1 TIMES
+        TAG 'ARCHIVELOG_BACKUP';
+
+    -- Back up current control file
+
+    BACKUP CURRENT CONTROLFILE
+        TAG 'CONTROLFILE_BACKUP';
+
+    -- Release backup channels
+
+    RELEASE CHANNEL ch1;
+    RELEASE CHANNEL ch2;
+}
+
+-- Display archive log backup details
+
+LIST BACKUP OF ARCHIVELOG ALL;
+
+-- Display backup summary
+
+LIST BACKUP SUMMARY;
