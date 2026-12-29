@@ -1,0 +1,51 @@
+-- ==================================================
+-- Project : Oracle RMAN Backup and Recovery
+-- Author  : Purva Inamdar
+-- Version : Oracle Database 19c
+-- Purpose : Database and Backup Validation
+-- Environment : Non-production lab
+-- ==================================================
+
+-- Display existing backup configuration
+
+SHOW ALL;
+
+-- Crosscheck available backups
+
+CROSSCHECK BACKUP;
+
+-- Crosscheck archived redo logs
+
+CROSSCHECK ARCHIVELOG ALL;
+
+-- Display expired backups
+
+LIST EXPIRED BACKUP;
+
+-- Display available backup summary
+
+LIST BACKUP SUMMARY;
+
+-- Validate database for physical and logical corruption
+
+BACKUP VALIDATE CHECK LOGICAL DATABASE;
+
+-- Validate available archived redo logs
+
+BACKUP VALIDATE ARCHIVELOG ALL;
+
+-- Validate database restore capability
+
+RESTORE DATABASE VALIDATE;
+
+-- Validate control file backup
+
+RESTORE CONTROLFILE VALIDATE;
+
+-- Validate SPFILE backup
+
+RESTORE SPFILE VALIDATE;
+
+-- Report obsolete backups without deleting them
+
+REPORT OBSOLETE;
