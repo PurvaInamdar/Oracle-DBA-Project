@@ -1,0 +1,36 @@
+-- ==================================================
+-- Project : Oracle RMAN Backup and Recovery
+-- Author  : Purva Inamdar
+-- Version : Oracle Database 19c
+-- Purpose : RMAN Backup Configuration
+-- Environment : Non-production lab
+-- ==================================================
+
+-- Display existing RMAN configuration
+
+SHOW ALL;
+
+-- Configure backup retention policy
+
+CONFIGURE RETENTION POLICY TO RECOVERY WINDOW OF 7 DAYS;
+
+-- Configure default backup device
+
+CONFIGURE DEFAULT DEVICE TYPE TO DISK;
+
+-- Enable automatic control file backup
+
+CONFIGURE CONTROLFILE AUTOBACKUP ON;
+
+-- Configure disk backup parallelism
+
+CONFIGURE DEVICE TYPE DISK PARALLELISM 2
+    BACKUP TYPE TO BACKUPSET;
+
+-- Enable backup optimization
+
+CONFIGURE BACKUP OPTIMIZATION ON;
+
+-- Verify updated RMAN configuration
+
+SHOW ALL;
