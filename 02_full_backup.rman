@@ -1,0 +1,42 @@
+
+-- ==================================================
+-- Project : Oracle RMAN Backup and Recovery
+-- Author  : Purva Inamdar
+-- Version : Oracle Database 19c
+-- Purpose : Full Database Backup
+-- Environment : Non-production lab
+-- ==================================================
+
+RUN {
+
+    -- Allocate disk backup channels
+
+    ALLOCATE CHANNEL ch1 DEVICE TYPE DISK;
+    ALLOCATE CHANNEL ch2 DEVICE TYPE DISK;
+
+    -- Perform compressed full database backup
+    -- Including archived redo logs
+
+    BACKUP AS COMPRESSED BACKUPSET
+        DATABASE PLUS ARCHIVELOG
+        TAG 'FULL_DATABASE_BACKUP';
+
+    -- Back up current control file
+
+    BACKUP CURRENT CONTROLFILE
+        TAG 'CONTROLFILE_BACKUP';
+
+    -- Back up server parameter file
+
+    BACKUP SPFILE
+        TAG 'SPFILE_BACKUP';
+
+    -- Release backup channels
+
+    RELEASE CHANNEL ch1;
+    RELEASE CHANNEL ch2;
+}
+
+-- Display backup summary
+
+LIST BACKUP SUMMARY;
