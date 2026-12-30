@@ -24,4 +24,3 @@ Work in progress. Scripts are intended for lab practice and validation.
 
 ## Author
 Purva Inamdar
-Oracle OCA | AWS Certified Cloud Practitioner
