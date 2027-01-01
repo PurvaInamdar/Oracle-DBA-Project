@@ -1,0 +1,43 @@
+name: Oracle DBA CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Display greeting
+        run: echo "Welcome to Purva's Oracle DBA Project"
+
+      - name: Check operating system
+        run: uname -a
+
+      - name: List repository files
+        run: ls -la
+
+      - name: Verify README file
+        run: test -f README.md
+
+      - name: Validate shell script syntax
+        run: |
+          find . -type f -name "*.sh" -print0 \
+            | xargs -0 -r -n 1 bash -n
+
+      - name: Display success message
+        run: echo "Repository validation completed successfully"
